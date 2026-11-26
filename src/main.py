@@ -5,7 +5,7 @@ import os
 from donnees import JeuDeDonnees, decrire_variables, separer
 from exceptions import DonneeInvalideError
 from interface import lancer
-from modele import Modele
+from modele import Modele, ModeleArrondi
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(RACINE, "donnees", "train.csv")
@@ -58,7 +58,7 @@ def main() -> None:
     try:
         if not (os.path.isfile(CHEMIN_MODELE) and os.path.isfile(CHEMIN_JSON)):
             entrainer_et_sauvegarder()
-        modele = Modele()
+        modele = ModeleArrondi()
         modele.charger(CHEMIN_MODELE)
         metadata = charger_metadonnees()
     except DonneeInvalideError as erreur:
