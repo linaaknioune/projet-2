@@ -191,3 +191,11 @@ class Modele:
         else:
             etat = "chargé"
         return f"Modele({etat})"
+
+
+class ModeleArrondi(Modele):
+    """Régression linéaire dont le prix prédit est arrondi au millier de dollars."""
+
+    def predire(self, caracteristiques) -> float:
+        """Même prédiction que Modele, arrondie au millier."""
+        return round(super().predire(caracteristiques), -3)
